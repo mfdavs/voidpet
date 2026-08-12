@@ -1,0 +1,184 @@
+import random
+key = 1
+VOIDPETS = {
+    "Common": [
+        {
+            "emotion": "Anxiety",
+            "rarity": "Common",
+            "hp": 25,
+            "atk": 5,
+            "def": 4,
+            "role": "Support"
+        },
+        {
+            "emotion": "Sadness",
+            "rarity": "Common",
+            "hp": 30,
+            "atk": 7,
+            "def": 2,
+            "role": "Fighter"
+        }
+    ],
+    "Uncommon": [
+        {
+            "emotion": "Anger",
+            "rarity": "Uncommon",
+            "hp": 40,
+            "atk": 10,
+            "def": 3,
+            "role": "Fighter"
+        },
+        {
+            "emotion": "Happiness",
+            "rarity": "Uncommon",
+            "hp": 50,
+            "atk": 2,
+            "def": 20,
+            "role": "Tank"
+        }
+    ],
+    "Rare": [
+        {
+            "emotion": "Joy",
+            "rarity": "Rare",
+            "hp": 40,
+            "atk": 8,
+            "def": 8,
+            "role": "Support"
+        },
+        {
+            "emotion": "Rage",
+            "rarity": "Rare",
+            "hp": 60,
+            "atk": 15,
+            "def": 4,
+            "role": "Fighter"
+        }
+    ],
+    "Epic": [
+        {
+            "emotion": "Surprise",
+            "rarity": "Epic",
+            "hp": 30,
+            "atk": 5,
+            "def": 9,
+            "role": "Healer"
+        },
+        {
+            "emotion": "Discourage",
+            "rarity": "Epic",
+            "hp": 65,
+            "atk": 1,
+            "def": 25,
+            "role": "Tank"
+        }
+    ],
+    "Legendary": [
+        {
+            "emotion": "Void",
+            "rarity": "Legendary",
+            "hp": 20,
+            "atk": 23,
+            "def": 10,
+            "role": "Fighter"
+        }
+    ]
+}
+player = {
+    "void_matter": 100,
+    "voidpets": []
+}
+def show_pet(pet):
+    print("\n====================")
+    print(f"Emotion : {pet['emotion']}")
+    print(f"Rarity  : {pet['rarity']}")
+    print(f"HP      : {pet['hp']}")
+    print(f"ATK     : {pet['atk']}")
+    print(f"DEF     : {pet['def']}")
+    print("====================")
+
+def get_random_pet():
+    rarity = random.choices(
+        ["Common", "Uncommon", "Rare", "Epic", "Legendary"],
+        weights = [60,15,9,5,1]
+    )[0]
+    pet = random.choices(VOIDPETS[rarity]).copy()
+
+    return random.choice(VOIDPETS[rarity]).copy()
+def explore():
+    print("\nYou enter the Void...")
+    print("The world around you shifts.\n")
+    chance = random.random()
+    pet = get_random_pet()
+
+    if chance < 0.15:
+        print("Nothing appears...")
+        return
+
+    get_random_pet()
+
+    print("Something is watching you...")
+    print(f"\n{pet['emotion']} !!")
+    print(f"Rarity: {pet['rarity']}")
+
+    choice = input("\n1. Approach\n2. Leave\n> ")
+
+    if choice == "1":
+        new_pet = pet.copy()
+
+        player["voidpets"].append(new_pet)
+
+        print(f"\n{new_pet['emotion']} joined your Void!")
+
+    else:
+        print("\nYou leave the creature behind...")
+
+
+def show_collection():
+    print("\n========== YOUR VOID ==========")
+
+    if not player["voidpets"]:
+        print("You don't have any Voidpets yet.")
+        return
+
+    for i, pet in enumerate(player["voidpets"], 1):
+        print(
+            f"| {pet['emotion']} "
+            f"| {pet['rarity']}"
+        )
+while True:
+
+    print("\n╔════════════════════════╗")
+    print("║         THE VOID       ║")
+    print("╠════════════════════════╣")
+    print(f"║ Void Matter: {player['void_matter']:<8}  ║")
+    print("║                        ║")
+    print("║ 1. Explore             ║")
+    print("║ 2. My Voidpets         ║")
+    print("║ 3. Exit                ║")
+    print("║ 4. Code                ║")
+    print("╚════════════════════════╝")
+
+    choice = int(input("> "))
+
+    match choice:
+        case 1:
+            if key >= 0:
+                explore()
+                key = key - 1
+            else:
+                print("You are stopped ny a mysterious power...")
+                print("(Acquire some key before return)")
+        case 2:
+            show_collection()
+
+        case 3:
+            print("Leaving the Void...")
+            break
+        case 4:
+            Code = input("> ")
+            if Code == "Voidpet_777":
+                print("You acquire 20 keys!!")
+                key = key + 20
+        case _:
+            print("Invalid choice.")
