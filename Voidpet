@@ -1,5 +1,6 @@
 import random
 key = 1
+mysterious_egg = 0
 VOIDPETS = {
     "Common": [
         {
@@ -163,7 +164,7 @@ while True:
 
     match choice:
         case 1:
-            if key >= 0:
+            if key >= 1:
                 explore()
                 key = key - 1
             else:
@@ -180,5 +181,10 @@ while True:
             if Code == "Voidpet_777":
                 print("You acquire 20 keys!!")
                 key = key + 20
+            if Code == "Thanh_Hoang_63" or Code == "Cuong_Pham_96":
+                mysterious_egg = mysterious_egg + 1
+                print("You acquire a mysterious egg")
+            else:
+                print("Code is not available...")
         case _:
             print("Invalid choice.")
